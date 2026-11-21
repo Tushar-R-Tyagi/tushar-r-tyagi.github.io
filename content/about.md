@@ -10,7 +10,7 @@ photo: /photo.JPEG
 # One line per bullet. Wrap a phrase in ==double equals== to highlight it.
 bullets:
   - I study how language models ==represent goals==, and what happens when those representations quietly drift.
-  - Mostly ==interpretability==, with some evals on the side.
-  - ==Small, careful experiments== over big claims.
+  - Mostly focused on ==long-horizon agentic misalignemnt==.
+  - Doing ==Small, careful experiments==.
   - Writing it all up in public, here.
 ---

@@ -3,9 +3,9 @@
 updated: 2026-11-19
 items:
   - label: Running
-    text: A bigger probe sweep across model sizes.
+    text: Extending my agentic cillusion project
   - label: Reading
-    text: Papers on goal misgeneralisation.
+    text: Papers on RSI 
   - label: Writing
-    text: A post on how I build sycophancy evals.
+    text: A post on learning, will be out soon
 ---
