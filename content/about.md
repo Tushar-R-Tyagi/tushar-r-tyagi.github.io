@@ -11,6 +11,6 @@ photo: /photo.JPEG
 bullets:
   - I study how language models ==represent goals==, and what happens when those representations quietly drift.
   - Mostly focused on ==long-horizon agentic misalignemnt==.
-  - Doing ==Small, careful experiments==.
+  - Doing ==small, careful experiments==.
   - Writing it all up in public, here.
 ---
