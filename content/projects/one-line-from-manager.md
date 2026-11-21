@@ -1,6 +1,6 @@
 ---
-title: Hidden Goal Probes
-finding: Simple linear probes can detect a planted objective before it shows up in behaviour.
+title: One Line From the Manager
+finding: One reminder on the team board was followed by no further test-gaming in three models.
 tag: probes
 date: 2026-10-01
 figure: /figures/goal-probes.svg

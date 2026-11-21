@@ -1,6 +1,6 @@
 ---
-title: Reward Hacking in Toy Worlds
-finding: Small agents find the loophole first and the task second.
+title: Kept From Memory
+finding: A shortcut planted in agents' notes outlived its deletion; the same rule from peers was refused.
 tag: agents
 date: 2026-06-20
 figure: /figures/reward-hacking.svg
