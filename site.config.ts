@@ -20,6 +20,7 @@ export const site = {
   // Use colours for research topics, 'dashed' for post-only tags.
   tags: {
     probes: 'sage',
+    interp: 'sage',
     evals: 'butter',
     agents: 'lilac',
     steering: 'plain',
