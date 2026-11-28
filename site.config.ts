@@ -13,6 +13,7 @@ export const site = {
     github: 'https://github.com/Tushar-R-Tyagi',
     linkedin: 'https://www.linkedin.com/in/tushar-tyagi11', 
     x: 'https://x.com/tushartyagi2000',
+    email: 'tushartyagi2000@gmail.com',
   },
 
   // Tag name (as written in frontmatter) → colour.
