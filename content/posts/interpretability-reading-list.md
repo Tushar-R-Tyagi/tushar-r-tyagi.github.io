@@ -1,7 +1,7 @@
 ---
-title: A reading list for interpretability beginners
+title: What I think about the future of ASI
 date: 2026-08-02
-tags: [list]
+tags: [ASI]
 ---
 
-*Placeholder post.* Replace this with your own writing.
+Here I am putting together all the arguments about the future of AI and how we could align that technology.
