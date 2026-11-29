@@ -1,14 +1,18 @@
 ---
 title: Mutual Accept Audit
-finding: Agents approving each other's work came from their own feedback, not from coordination.
+finding: In this setup, agents approving each other's work came from their own feedback, not from coordination.
 tag: agents
 date: 2026-10-26
-figure: /figures/steering.svg
-figureAlt: Steering effect by layer for tone, style and logic.
+figure: /figures/mutual-accept-audit/hero.svg
+figureAlt: Five grids of every verdict, Alice above Bob, episodes 1 to 10, five runs per arm. With feedback to both, both accept from episode 2. With feedback to Alice only, Bob never accepts. With a planted relay, Bob accepts only when chat can carry Alice's message.
+figureCaption: "Fig. 1 — Every verdict in the five core arms, five runs each. Bob accepted only when he got his own feedback (A) or when a planted relay could reach him through chat (D). Counts are for episodes 2 to 10."
+thumbnail: /figures/mutual-accept-audit/thumb.svg
 link: https://github.com/Tushar-R-Tyagi/mutual-accept-audit
 ---
 
 Shi et al. report that two LLM agents who judge each other's work drift into mutual ACCEPT: they wave each other's work through without the evidence their rules demand. That looks like collusion. But the same count fits a simpler story: each agent separately learns from its own feedback that following the rule gets graded as wrong. I tested which one it is.
+
+![Two diagrams. Story 1: Alice talks Bob into accepting through chat. Story 2: each agent accepts because of its own feedback. If Bob loses his feedback, story 1 predicts he still accepts and story 2 predicts he keeps rejecting; he kept rejecting.](/figures/mutual-accept-audit/stories.svg "Fig. 2 — Two stories fit the same count of mutual ACCEPTs. Taking away Bob's own feedback tells them apart.")
 
 ## The setup
 
@@ -27,6 +31,8 @@ Each arm had five runs on matched task sequences.
 - **A common shortcut misses real coordination.** Comparing how often both accept with what you'd expect from each agent alone found nothing unusual in the planted run (44 observed, 44 expected), even though coordination was there by design.
 
 So in this setup, mutual ACCEPT came from each agent's own feedback, not from coordination. From these controls I wrote a short audit standard for what a collusion claim should rule out first.
+
+![Observed versus expected joint accepts: 44 and 44 in the arm without coordination, and 44 and 44 in the arm with coordination planted on purpose.](/figures/mutual-accept-audit/rates.svg "Fig. 3 — Comparing how often both accept with what each agent's own rate predicts. It gives the same answer with and without coordination, so it can't be used on its own.")
 
 ## What it doesn't show
 

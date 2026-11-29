@@ -11,7 +11,9 @@ const projects = defineCollection({
     tag: z.string(),
     date: z.coerce.date(),
     figure: z.string().optional(), // e.g. /figures/goal-probes.svg
-    figureAlt: z.string().optional(),
+    figureAlt: z.string().optional(), // describes the figure for screen readers
+    figureCaption: z.string().optional(), // the takeaway, shown under the figure
+    thumbnail: z.string().optional(), // small image for the homepage row (defaults to figure)
     link: z.string().optional(), // paper / repo; omit to link the write-up page
     featured: z.boolean().default(false), // shown as the selected (dark) row
     draft: z.boolean().default(false),

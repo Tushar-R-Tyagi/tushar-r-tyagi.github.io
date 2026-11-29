@@ -59,7 +59,7 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
       {projects.map((p, i) => (
         <a class:list={['row', { 'row--featured': p.data.featured }]} href={`/projects/${p.id}/`}>
           <span class="thumb">
-            {p.data.figure && <img src={p.data.figure} alt={p.data.figureAlt ?? ''} loading="lazy" />}
+            {(p.data.thumbnail ?? p.data.figure) && <img src={p.data.thumbnail ?? p.data.figure} alt="" loading="lazy" />}
           </span>
           <span class="row__text">
             <span class="row__meta"><Tag name={p.data.tag} /><span class="row__num">{String(projects.length - i).padStart(2, '0')}</span></span>
@@ -89,7 +89,7 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
       <a class="icon-link" href={site.links.github}><PixelIcon name="github" /><span>GitHub</span></a>
       <a class="icon-link" href={site.links.linkedin}><PixelIcon name="linkedin" /><span>LinkedIn</span></a>
       <a class="icon-link" href={site.links.x}><PixelIcon name="x" /><span>X</span></a>
-      <a class="icon-link" href={`mailto:${site.links.email}`}><PixelIcon name="email" /><span>Email</span></a>
+      <a class="icon-link" href={`mailto:${site.links.email}`} title={site.links.email} data-email={site.links.email}><PixelIcon name="email" /><span>Email</span></a>
       <a class="icon-link" href="/rss.xml"><PixelIcon name="rss" /><span>RSS</span></a>
     </div>
 
@@ -111,3 +111,18 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
     </Window>
   </aside>
 </Base>
+
+<script>
+  // Clicking Email copies the address (handy when the visitor has no mail app),
+  // and still opens their mail app if they have one.
+  document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const label = a.querySelector('span');
+      navigator.clipboard?.writeText(a.dataset.email ?? '').then(() => {
+        if (!label) return;
+        label.textContent = 'Copied!';
+        setTimeout(() => (label.textContent = 'Email'), 1600);
+      }).catch(() => {});
+    });
+  });
+</script>

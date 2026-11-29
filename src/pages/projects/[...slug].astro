@@ -24,7 +24,7 @@ const d = project.data;
           {d.figure && (
             <figure class="fig project-figure">
               <div class="fig__frame"><img src={d.figure} alt={d.figureAlt ?? ''} /></div>
-              {d.figureAlt && <figcaption>{d.figureAlt}</figcaption>}
+              {(d.figureCaption ?? d.figureAlt) && <figcaption>{d.figureCaption ?? d.figureAlt}</figcaption>}
             </figure>
           )}
           <Content />
