@@ -7,7 +7,7 @@ export const site = {
   name: 'Tushar Tyagi',
   role: 'Independent AI safety researcher',
   description:
-    'Tushar Tyagi — independent AI safety research on interpretability and evals.',
+    'Tushar Tyagi — AI safety research on how bad habits spread in LLM agent teams, and on the internal states of reasoning models.',
 
   links: {
     github: 'https://github.com/Tushar-R-Tyagi',

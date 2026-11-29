@@ -13,12 +13,10 @@ const posts = await getPosts();
 const a = about.frontmatter;
 const n = now.frontmatter;
 const colours = ['sage', 'butter', 'lilac', 'accent'];
-
-// tag → number of projects + posts using it
-const counts = new Map<string, number>();
-for (const p of projects) counts.set(p.data.tag, (counts.get(p.data.tag) ?? 0) + 1);
-for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const outputs = (d: { paper?: string; link?: string }) =>
+  [d.paper && 'paper', d.link && 'code'].filter(Boolean).join(' + ');
 ---
 <Base>
   <main class="desk__main">
@@ -43,9 +41,27 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
           <ul class="bullets">
             {a.bullets.map((b: string, i: number) => <li><span set:html={highlight(b, colours[i % 4])} /></li>)}
           </ul>
+          {a.openTo?.length > 0 && (
+            <div class="open-to">
+              <span class="open-to__label">Open to</span>
+              <ul>{a.openTo.map((o: string) => <li>{o}</li>)}</ul>
+            </div>
+          )}
+          {a.location && <p class="location">Based in {a.location}</p>}
           <div class="buttons">
             <a class="btn btn--default" href="#projects">See projects</a>
-            <a class="btn" href="#log">Read the log</a>
+            {a.cv && <a class="btn" href={a.cv} target="_blank" rel="noopener">CV (PDF)</a>}
+            <a class="btn" href="#writing">Read my writing</a>
+          </div>
+          <div class="contact" id="contact">
+            <a class="icon-link" href={site.links.github}><PixelIcon name="github" /><span>GitHub</span></a>
+            <a class="icon-link" href={site.links.linkedin}><PixelIcon name="linkedin" /><span>LinkedIn</span></a>
+            <a class="icon-link" href={site.links.x}><PixelIcon name="x" /><span>X</span></a>
+            <a class="icon-link" href={`mailto:${site.links.email}`} title={site.links.email} data-email aria-controls="email-card" aria-expanded="false"><PixelIcon name="email" /><span>Email</span></a>
+          </div>
+          <div class="email-card" id="email-card" hidden>
+            <span class="email-card__address">{site.links.email}</span>
+            <span class="email-card__status" aria-live="polite"></span>
           </div>
         </div>
       </div>
@@ -56,13 +72,13 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
         <span>{projects.length} {projects.length === 1 ? 'item' : 'items'}</span>
         <span class="muted">sorted by: most recent</span>
       </div>
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <a class:list={['row', { 'row--featured': p.data.featured }]} href={`/projects/${p.id}/`}>
           <span class="thumb">
             {(p.data.thumbnail ?? p.data.figure) && <img src={p.data.thumbnail ?? p.data.figure} alt="" loading="lazy" />}
           </span>
           <span class="row__text">
-            <span class="row__meta"><Tag name={p.data.tag} /><span class="row__num">{String(projects.length - i).padStart(2, '0')}</span></span>
+            <span class="row__meta"><Tag name={p.data.tag} /><span class="row__num">{[monthYear(p.data.date), p.data.venue, outputs(p.data)].filter(Boolean).join(' · ')}</span></span>
             <h3 class="row__title">{p.data.title}</h3>
             <p class="row__finding">{p.data.finding}</p>
           </span>
@@ -71,28 +87,23 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
       ))}
     </Window>
 
-    <Window title="Log" id="log">
-      <div class="log__head" aria-hidden="true"><span>Date</span><span>Entry</span><span>Tags</span></div>
+    <Window title="Writing" id="writing">
+      <div slot="info" class="window__info">
+        <span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span>
+        <a class="rss-link" href="/rss.xml">RSS feed</a>
+      </div>
+      <div class="log__head" aria-hidden="true"><span>Date</span><span>Title</span></div>
       {posts.slice(0, 5).map((p) => (
         <a class="log-row" href={`/blog/${p.id}/`}>
           <span class="log-row__date">{isoDate(p.data.date)}</span>
           <span class="log-row__title">{p.data.title}</span>
-          <span class="log-row__tags">{p.data.tags.slice(0, 2).map((t) => <Tag name={t} />)}</span>
         </a>
       ))}
-      {posts.length > 5 && <a class="more" href="/blog/">All {posts.length} entries ›</a>}
+      {posts.length > 5 && <a class="more" href="/blog/">All {posts.length} posts ›</a>}
     </Window>
   </main>
 
-  <aside class="desk__side" id="links">
-    <div class="icons">
-      <a class="icon-link" href={site.links.github}><PixelIcon name="github" /><span>GitHub</span></a>
-      <a class="icon-link" href={site.links.linkedin}><PixelIcon name="linkedin" /><span>LinkedIn</span></a>
-      <a class="icon-link" href={site.links.x}><PixelIcon name="x" /><span>X</span></a>
-      <a class="icon-link" href={`mailto:${site.links.email}`} title={site.links.email} data-email={site.links.email}><PixelIcon name="email" /><span>Email</span></a>
-      <a class="icon-link" href="/rss.xml"><PixelIcon name="rss" /><span>RSS</span></a>
-    </div>
-
+  <aside class="desk__side">
     <Window title="Now" close={false}>
       <div class="now">
         <p class="now__updated">updated {isoDate(new Date(n.updated))}</p>
@@ -101,28 +112,31 @@ const tagCounts = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y
         ))}
       </div>
     </Window>
-
-    <Window title="Browse by tag" close={false}>
-      <nav class="taglist">
-        {tagCounts.map(([t, c]) => (
-          <a href={`/tags/${t.toLowerCase()}/`}><Tag name={t} /><span class="count">{c} {c === 1 ? 'item' : 'items'}</span></a>
-        ))}
-      </nav>
-    </Window>
   </aside>
 </Base>
 
 <script>
-  // Clicking Email copies the address (handy when the visitor has no mail app),
-  // and still opens their mail app if they have one.
-  document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((a) => {
-    a.addEventListener('click', () => {
-      const label = a.querySelector('span');
-      navigator.clipboard?.writeText(a.dataset.email ?? '').then(() => {
-        if (!label) return;
-        label.textContent = 'Copied!';
-        setTimeout(() => (label.textContent = 'Email'), 1600);
-      }).catch(() => {});
-    });
+  // Clicking Email shows the address in a small card under the icons and copies it.
+  const trigger = document.querySelector<HTMLAnchorElement>('[data-email]');
+  const card = document.getElementById('email-card');
+  const address = card?.querySelector<HTMLElement>('.email-card__address');
+  const status = card?.querySelector<HTMLElement>('.email-card__status');
+  trigger?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!card || !address || !status) return;
+    const open = card.hidden;
+    card.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    // Select the address so it can be copied by hand if the clipboard is blocked.
+    const range = document.createRange();
+    range.selectNodeContents(address);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+    status.textContent = '';
+    navigator.clipboard?.writeText(address.textContent ?? '')
+      .then(() => { status.textContent = 'Copied to clipboard'; })
+      .catch(() => { status.textContent = 'Selected, press Ctrl+C to copy'; });
   });
 </script>

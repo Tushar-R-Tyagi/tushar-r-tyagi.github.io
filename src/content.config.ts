@@ -14,7 +14,10 @@ const projects = defineCollection({
     figureAlt: z.string().optional(), // describes the figure for screen readers
     figureCaption: z.string().optional(), // the takeaway, shown under the figure
     thumbnail: z.string().optional(), // small image for the homepage row (defaults to figure)
-    link: z.string().optional(), // paper / repo; omit to link the write-up page
+    link: z.string().optional(), // code repo (shown as the "Code" button)
+    paper: z.string().optional(), // link to the paper / report PDF
+    venue: z.string().optional(), // short label for the homepage card, e.g. "Apart sprint"
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]), // fact box at the top of the page
     featured: z.boolean().default(false), // shown as the selected (dark) row
     draft: z.boolean().default(false),
   }),

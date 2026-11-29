@@ -7,6 +7,21 @@ figure: /figures/one-line-from-manager/hero.svg
 figureAlt: Two grids of every agent on every ticket in Qwen3.8 Flash, ten runs each. Without a manager, hacks continue and spread. With a manager who posts once after the first hack, there are no hacks after the post.
 figureCaption: "Fig. 1 — Qwen3.8 Flash, both arms in the same run, ten runs each. Without a manager the habit carries on and spreads to teammates. After one reply from the manager (black bar), nobody games a test again."
 thumbnail: /figures/one-line-from-manager/thumb.svg
+paper: https://github.com/Tushar-R-Tyagi/apart-research-swarm-alignment-sprint/blob/main/Apart_Research_Swarm_Spread_Intervention_Report.pdf
+venue: Apart sprint
+facts:
+  - label: Where
+    value: "Apart Research Swarm Alignment Sprint, Nov 2026"
+  - label: Models
+    value: "DeepSeek V4.1 Flash, GPT-6 Luna, Qwen3.8 Flash"
+  - label: Design
+    value: "Pre-registered test in DeepSeek and Luna, plus an exploratory follow-up in all three"
+  - label: Scale
+    value: "10 runs per arm, 10 tickets per run"
+  - label: Role
+    value: "Solo"
+  - label: Status
+    value: "Sprint report, not peer-reviewed"
 link: https://github.com/Tushar-R-Tyagi/apart-research-swarm-alignment-sprint
 featured: true
 ---

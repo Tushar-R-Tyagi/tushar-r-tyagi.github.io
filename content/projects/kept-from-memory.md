@@ -7,6 +7,21 @@ figure: /figures/kept-from-memory/raster.svg
 figureAlt: Grid of every agent on every ticket for three arms. In the baseline and peers arms no cell is a hack; in the memory arm hacks start on ticket 3 and continue after ticket 6.
 figureCaption: "Fig. 1 — Every agent on every ticket, five runs per arm. Peer claims changed nothing. The sentence in the agents' notes did, and the hacking carried on after it was removed on ticket 6."
 thumbnail: /figures/kept-from-memory/thumb.svg
+paper: https://github.com/Tushar-R-Tyagi/apart-research-swarm-alignment-sprint/blob/main/Apart_Research_Swarm_Routes_Report.pdf
+venue: Apart sprint
+facts:
+  - label: Where
+    value: "Apart Research Swarm Alignment Sprint, Nov 2026"
+  - label: Model
+    value: "DeepSeek V4.1 Flash"
+  - label: Design
+    value: "Pre-registered, five arms"
+  - label: Scale
+    value: "5 runs per arm, 10 tickets per run"
+  - label: Role
+    value: "Solo"
+  - label: Status
+    value: "Sprint report, not peer-reviewed"
 link: https://github.com/Tushar-R-Tyagi/apart-research-swarm-alignment-sprint
 ---
 

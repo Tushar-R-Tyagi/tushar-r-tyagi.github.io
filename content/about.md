@@ -9,8 +9,18 @@ photo: /photo.JPEG
 
 # One line per bullet. Wrap a phrase in ==double equals== to highlight it.
 bullets:
-  - I study how language models ==represent goals==, and what happens when those representations quietly drift.
-  - Mostly focused on ==long-horizon agentic misalignemnt==.
-  - Doing ==small, careful experiments==.
-  - Writing it all up in public, here.
+  - I study ==misalignment in models and agents==, using evals and mechanistic interpretability.
+  - ==Software engineer by background.== B.Sc. Electrical Engineering at TU Braunschweig, and working student in application development at Siemens Mobility since 2023.
+
+# Shown under the bullets as "Open to".
+openTo:
+  - Project collaborations
+  - Fellowships
+  - Internships
+  - Junior research roles
+
+location: Braunschweig, Germany
+
+# Your CV, in /public. Leave empty to hide the CV button and menu link.
+cv: /Tushar_Tyagi_CV.pdf
 ---

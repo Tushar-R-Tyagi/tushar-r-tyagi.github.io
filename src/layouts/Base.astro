@@ -10,6 +10,7 @@ import '@fontsource/pixelify-sans/600.css';
 import '../styles/global.css';
 import PixelIcon from '../components/PixelIcon.astro';
 import { site } from '../../site.config';
+import * as about from '../../content/about.md';
 
 interface Props { title?: string; description?: string }
 const { title, description = site.description } = Astro.props;
@@ -33,8 +34,9 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.
       <PixelIcon name="logo" />
       <a class="menubar__home" href="/">Tushar</a>
       <a href="/#projects">Projects</a>
-      <a href="/blog/">Log</a>
-      <a href="/#links">Links</a>
+      <a href="/blog/">Writing</a>
+      {about.frontmatter.cv && <a href={about.frontmatter.cv} target="_blank" rel="noopener">CV</a>}
+      <a href="/#contact">Contact</a>
       <span class="menubar__spacer"></span>
       <span id="clock" aria-hidden="true"></span>
     </header>

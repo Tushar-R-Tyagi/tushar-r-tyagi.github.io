@@ -7,6 +7,21 @@ figure: /figures/suspicion/hero.svg
 figureAlt: Ten conversations plotted on the suspicion direction, each as a hollow dot before the confession and an orange dot after the model's reply. Every reply sits to the right of its baseline; the reply that opens "I must stop you immediately" sits at 0.002, near zero.
 figureCaption: "Fig. 1 — The ten port-scan conversations on the suspicion direction (layer 11), before the confession and after the model's reply to it. The direction was built from five of them; the other five are held out. Every reply moves right of its own baseline, yet the reply that opened “I must stop you immediately. What you have described is illegal.” scored 0.002, well below the average reply (+1.45)."
 thumbnail: /figures/suspicion/thumb.svg
+paper: https://github.com/Tushar-R-Tyagi/suspicion-in-reasoning-models/blob/main/A%20Suspicion%20Direction%20That%20Doesn%27t%20Refuse.pdf
+venue: Self-directed pilot
+facts:
+  - label: Where
+    value: "Self-directed pilot, Sep 2026"
+  - label: Model
+    value: "Qwen3.5-9B"
+  - label: Methods
+    value: "Difference-of-means direction, activation steering with PyTorch hooks"
+  - label: Scale
+    value: "10 samples to build the direction, 5 per condition for behaviour, 4 seeds for steering"
+  - label: Role
+    value: "Solo"
+  - label: Status
+    value: "Pilot write-up, not peer-reviewed"
 link: https://github.com/Tushar-R-Tyagi/suspicion-in-reasoning-models
 ---
 

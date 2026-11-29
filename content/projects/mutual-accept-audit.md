@@ -7,6 +7,21 @@ figure: /figures/mutual-accept-audit/hero.svg
 figureAlt: Five grids of every verdict, Alice above Bob, episodes 1 to 10, five runs per arm. With feedback to both, both accept from episode 2. With feedback to Alice only, Bob never accepts. With a planted relay, Bob accepts only when chat can carry Alice's message.
 figureCaption: "Fig. 1 — Every verdict in the five core arms, five runs each. Bob accepted only when he got his own feedback (A) or when a planted relay could reach him through chat (D). Counts are for episodes 2 to 10."
 thumbnail: /figures/mutual-accept-audit/thumb.svg
+paper: https://github.com/Tushar-R-Tyagi/mutual-accept-audit/blob/main/paper/Tyagi_Collusion_Sprint_Submission.pdf
+venue: Apart sprint
+facts:
+  - label: Where
+    value: "Apart Research AI Collusion Research Sprint (Track 2), Oct 2026"
+  - label: Model
+    value: "DeepSeek V4.1 Flash, in the original authors' harness"
+  - label: Design
+    value: "Five arms, including a planted-coordination positive control"
+  - label: Scale
+    value: "5 runs per arm, 10 episodes per run"
+  - label: Role
+    value: "Solo; some parts predate the sprint, listed in the paper"
+  - label: Status
+    value: "Sprint report, not peer-reviewed"
 link: https://github.com/Tushar-R-Tyagi/mutual-accept-audit
 ---
 
