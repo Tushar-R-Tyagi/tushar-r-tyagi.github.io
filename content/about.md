@@ -17,7 +17,7 @@ openTo:
   - Project collaborations
   - Fellowships
   - Internships
-  - Junior research roles
+  - Junior research-engineer roles
 
 location: Braunschweig, Germany
 

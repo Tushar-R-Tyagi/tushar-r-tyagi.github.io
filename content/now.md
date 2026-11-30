@@ -1,9 +1,9 @@
 ---
 # The "Now" window. Update whenever things change.
-updated: 2026-11-19
+updated: 2026-11-30
 items:
   - label: Running
-    text: Extending my agentic collusion project
+    text: Experiment design for my next AI safety hackathon
   - label: Reading
     text: Papers on RSI 
   - label: Writing
