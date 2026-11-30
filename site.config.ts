@@ -33,10 +33,10 @@ export const site = {
   // Comments on blog posts, powered by giscus (https://giscus.app).
   // Fill these in after enabling Discussions on your repo — see README.
   giscus: {
-    repo: 'Tushar-R-Tyagi/tushar-r-tyagi.github.io', // TODO: your repo
-    repoId: '', // TODO: from giscus.app
+    repo: 'Tushar-R-Tyagi/tushar-r-tyagi.github.io',
+    repoId: 'R_kgDOV195pg',
     category: 'Comments',
-    categoryId: '', // TODO: from giscus.app
+    categoryId: 'DIC_kwDOV195ps4DMWBf',
   },
 };
 

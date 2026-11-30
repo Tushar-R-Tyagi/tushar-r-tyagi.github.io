@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Window from '../../components/Window.astro';
 import Tag from '../../components/Tag.astro';
+import Contents from '../../components/Contents.astro';
 import { getProjects, isoDate } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -10,19 +11,30 @@ export async function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 const d = project.data;
+// Contents rail: the fact box, the write-up's ## sections, then the paper and code links
+const sections = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hasFacts = d.facts.length > 0 || Boolean(d.paper || d.link);
+const items = [
+  ...(hasFacts ? [{ slug: 'at-a-glance', text: 'At a glance', depth: 2 }] : []),
+  ...sections,
+  ...(d.paper || d.link ? [{ slug: 'paper-and-code', text: 'Paper and code', depth: 2 }] : []),
+];
+const showToc = sections.length > 0;
 ---
 <Base title={d.title} description={d.finding}>
-  <div class="desk__main">
-    <Window title={`${project.id}.md`} active scroll>
+  <div class:list={['post-layout', { 'post-layout--toc post-layout--toc-right': showToc }]}>
+    <div class="post-layout__main">
+    <Window title={`${project.id}.md`} active>
       <article class="article">
         <div class="prose">
           <div class="prose__meta"><Tag name={d.tag} link /><span>project · {isoDate(d.date)}</span></div>
           <h1>{d.title}</h1>
           <p class="project-finding">{d.finding}</p>
-          {(d.facts.length > 0 || d.paper || d.link) && (
-            <div class="facts">
+          {showToc && <Contents items={items} variant="inline" />}
+          {hasFacts && (
+            <div class="facts" id="at-a-glance">
               {d.facts.length > 0 && (
                 <dl>{d.facts.map((f) => <><dt>{f.label}</dt><dd>{f.value}</dd></>)}</dl>
               )}
@@ -40,7 +52,7 @@ const d = project.data;
           )}
           <Content />
           {(d.paper || d.link) && (
-            <div class="buttons project-end">
+            <div class="buttons project-end" id="paper-and-code">
               {d.paper && <a class="btn btn--default" href={d.paper}>Read the paper ›</a>}
               {d.link && <a class="btn" href={d.link}>See the code ›</a>}
             </div>
@@ -48,8 +60,8 @@ const d = project.data;
         </div>
       </article>
     </Window>
+    {!showToc && <a class="btn" href="/#projects" style="align-self: flex-start">‹ All projects</a>}
+    </div>
+    {showToc && <Contents items={items} side="right" title={d.title} back={{ href: '/#projects', label: '‹ All projects' }} />}
   </div>
-  <aside class="desk__side">
-    <a class="btn" href="/#projects" style="align-self: flex-start">‹ All projects</a>
-  </aside>
 </Base>

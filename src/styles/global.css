@@ -154,20 +154,26 @@ a.tag:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 .buttons { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* ── About ────────────────────────────────────────────────── */
-.about { padding: 40px 40px 44px; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start; }
-.about__photo { flex: 0 0 auto; margin: 0; width: 220px; }
+.about {
+  padding: 40px 40px 44px; display: grid; gap: 40px 48px; align-items: start;
+  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-areas: "photo text" "contact text";
+}
+.about__photo { grid-area: photo; margin: 0; width: 220px; }
+.about__text { grid-area: text; }
+.contact-card { grid-area: contact; }
 .about__frame {
   width: 220px; height: 264px; overflow: hidden;
   background-color: var(--sage);
   background-image: radial-gradient(#b7cdaa 1px, transparent 1.3px); background-size: 4px 4px;
   border: 2px solid var(--ink);
-  box-shadow: 10px 10px 0 var(--accent), 10px 10px 0 2px var(--ink);
+  box-shadow: 10px 10px 0 var(--butter), 10px 10px 0 2px var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
 }
 .about__frame img { width: 100%; height: 100%; object-fit: cover; }
 .about__placeholder { font-size: 12px; background: var(--well); border: 1.5px solid var(--ink); padding: 0 6px; }
 .about__photo figcaption { margin-top: 22px; font-size: 12px; color: var(--muted); }
-.about__text { flex: 1 1 360px; min-width: 0; padding-top: 4px; }
+.about__text { min-width: 0; padding-top: 4px; }
 .about__name {
   margin: 0; font-family: var(--f-ui); font-size: 50px; line-height: 1.05; font-weight: 600;
 }
@@ -206,17 +212,30 @@ a.tag:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
   font-size: 13px; font-weight: 500;
 }
 .location { margin: 0 0 24px; font-size: 13px; color: var(--muted); }
-.contact { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 28px; scroll-margin-top: 60px; }
-.contact .icon-link svg { width: 36px; height: 36px; }
-.contact .icon-link { font-size: 13px; }
-.email-card {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-  margin-top: 16px; padding: 12px 14px;
+/* Contact card under the photo; the menu's "Contact" link jumps here */
+.contact-card {
+  width: 230px; scroll-margin-top: 70px;
   background: var(--well); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
 }
-.email-card[hidden] { display: none; }
-.email-card__address { font-size: 15px; font-weight: 600; user-select: all; overflow-wrap: anywhere; }
-.email-card__status { font-size: 12px; color: var(--muted); flex: 1 1 auto; }
+.contact-card__label {
+  margin: 0; padding: 5px 12px; border-bottom: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+  font-family: var(--f-ui); font-size: 14px;
+}
+.contact-card__row {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px;
+  text-decoration: none; border-top: 1px dotted var(--ink);
+}
+.contact-card__label + .contact-card__row { border-top: 0; }
+.contact-card__row:hover { background: var(--ink); color: var(--paper); }
+.contact-card__row svg { flex: none; width: 22px; height: 22px; shape-rendering: crispEdges; }
+.contact-card__main { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.contact-card__main--email { font-size: 11.5px; white-space: nowrap; }
+.contact-card__sub { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.contact-card__row:hover .contact-card__sub { color: #d8cfbc; }
+.contact-card:target, .contact-card.is-landed { animation: contact-flash 1.6s steps(4, end); }
+[tabindex="-1"]:focus { outline: none; }
+@keyframes contact-flash { 0%, 50% { box-shadow: 0 0 0 4px var(--accent); } 100% { box-shadow: 3px 3px 0 var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .contact-card:target, .contact-card.is-landed { animation: none; } }
 .hl--sage { background: var(--sage); }
 .hl--butter { background: var(--butter); }
 .hl--lilac { background: var(--lilac); }
@@ -347,6 +366,43 @@ a.tag:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
   .facts dd { margin-bottom: 10px; }
 }
 
+/* ── Post layout: contents rail on the left, like LessWrong ─ */
+.post-layout { flex: 1 1 100%; min-width: 0; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+.post-layout--toc { grid-template-columns: 230px minmax(0, 1fr); }
+.post-layout--toc-right { grid-template-columns: minmax(0, 1fr) 230px; }
+.post-layout__main { min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.prose h2, .prose h3, #comments, #at-a-glance, #paper-and-code { scroll-margin-top: 64px; }
+
+.toc { align-self: start; position: sticky; top: 64px; max-height: calc(100vh - 88px); overflow-y: auto; padding: 4px 4px 12px 0; }
+.toc__back { display: inline-block; margin-bottom: 18px; font-family: var(--f-ui); font-size: 14px; text-decoration: none; }
+.toc__title { margin: 0 0 14px; font-family: var(--f-ui); font-size: 16px; line-height: 1.25; font-weight: 600; }
+.toc__list { position: relative; display: flex; flex-direction: column; border-left: 2px solid var(--dot); }
+.toc__progress { position: absolute; left: -2px; top: 0; width: 2px; height: 0; background: var(--ink); transition: height 160ms linear; }
+.toc__item {
+  position: relative; display: block; padding: 5px 0 5px 14px;
+  font-family: var(--f-read); font-size: 15px; line-height: 1.35; color: var(--muted); text-decoration: none;
+}
+.toc__item--3 { padding-left: 28px; font-size: 13.5px; }
+.toc__item:hover { color: var(--ink); }
+.toc__item.is-current { color: var(--ink); font-weight: 600; }
+.toc__item.is-current::before {
+  content: ''; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px;
+  background: var(--butter); border: 2px solid var(--ink);
+}
+.toc__item--comments { margin-top: 8px; font-family: var(--f-mono); font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .toc__progress { transition: none; } }
+
+/* Under 1100px the rail would squeeze the text, so contents fold into the top of the post instead */
+.toc-inline { display: none; margin: -8px 0 32px; border: 2px solid var(--ink); background: var(--well); font-family: var(--f-mono); }
+.toc-inline summary { cursor: pointer; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+.toc-inline nav { display: flex; flex-direction: column; padding: 4px 0 10px; border-top: 1px dotted var(--ink); }
+.toc-inline .toc__item { color: var(--ink); }
+@media (max-width: 1100px) {
+  .post-layout--toc, .post-layout--toc-right { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: none; }
+  .toc-inline { display: block; }
+}
+
 /* ── Info + contents windows ──────────────────────────────── */
 .info { padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; }
 .info dt { color: var(--muted); }
@@ -367,7 +423,8 @@ a.tag:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 
 /* ── Small screens ────────────────────────────────────────── */
 @media (max-width: 720px) {
-  .about { padding: 28px 22px; }
+  .about { padding: 28px 22px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "text" "contact"; gap: 32px; }
+  .contact-card { width: 100%; max-width: 360px; }
   .about__name { font-size: 40px; }
   .article { padding: 32px 18px 40px; }
   .prose h1 { font-size: 36px; }

@@ -1,0 +1,60 @@
+---
+// Contents navigation for long pages (posts and projects).
+// variant="rail": sticky side column that highlights the section you are reading.
+// variant="inline": a folding "Contents" box, shown instead of the rail on narrow screens.
+interface Item { slug: string; text: string; depth: number }
+interface Props {
+  items: Item[];
+  variant?: 'rail' | 'inline';
+  title?: string;
+  back?: { href: string; label: string };
+  side?: 'left' | 'right';
+}
+const { items, variant = 'rail', title, back, side = 'left' } = Astro.props;
+const sections = items.filter((h) => h.depth === 2).length;
+---
+{variant === 'rail' ? (
+  <aside class:list={['toc', `toc--${side}`]} aria-label="Contents">
+    {back && <a class="toc__back" href={back.href}>{back.label}</a>}
+    {title && <p class="toc__title">{title}</p>}
+    <nav class="toc__list" data-toc>
+      <span class="toc__progress" aria-hidden="true"></span>
+      {items.map((h) => <a class={`toc__item toc__item--${h.depth}`} href={`#${h.slug}`} data-target={h.slug}>{h.text}</a>)}
+    </nav>
+  </aside>
+) : (
+  <details class="toc-inline">
+    <summary>Contents · {sections} {sections === 1 ? 'section' : 'sections'}</summary>
+    <nav>
+      {items.map((h) => <a class={`toc__item toc__item--${h.depth}`} href={`#${h.slug}`}>{h.text}</a>)}
+    </nav>
+  </details>
+)}
+
+<script>
+  // Highlights the section you are reading in the rail, and fills the rail's line as you go.
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach((nav) => {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-target]')];
+    const targets = links.map((a) => document.getElementById(a.dataset.target ?? ''));
+    const bar = nav.querySelector<HTMLElement>('.toc__progress');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.3;
+      let current = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) current = i; });
+      // At the very bottom, short last sections never reach the line: pick the last one in view
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < window.innerHeight) current = i; });
+      }
+      links.forEach((a, i) => a.classList.toggle('is-current', i === current));
+      if (bar) {
+        const link = links[Math.max(current, 0)];
+        bar.style.height = current < 0 || !link ? '0px' : `${link.offsetTop + link.offsetHeight}px`;
+      }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

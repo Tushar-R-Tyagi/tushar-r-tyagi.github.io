@@ -35,6 +35,25 @@ const outputs = (d: { paper?: string; link?: string }) =>
           </div>
           {a.photoCaption && <figcaption>{a.photoCaption}</figcaption>}
         </figure>
+        <div class="contact-card" id="contact">
+          <p class="contact-card__label">Contact</p>
+          <a class="contact-card__row" href={`mailto:${site.links.email}`} data-email>
+            <PixelIcon name="email" />
+            <span><span class="contact-card__main contact-card__main--email">{site.links.email}</span><span class="contact-card__sub" data-email-status>click to copy</span></span>
+          </a>
+          <a class="contact-card__row" href={site.links.github}>
+            <PixelIcon name="github" />
+            <span><span class="contact-card__main">GitHub</span><span class="contact-card__sub">{site.links.github.split('/').pop()}</span></span>
+          </a>
+          <a class="contact-card__row" href={site.links.linkedin}>
+            <PixelIcon name="linkedin" />
+            <span><span class="contact-card__main">LinkedIn</span><span class="contact-card__sub">{site.links.linkedin.split('/').filter(Boolean).pop()}</span></span>
+          </a>
+          <a class="contact-card__row" href={site.links.x}>
+            <PixelIcon name="x" />
+            <span><span class="contact-card__main">X</span><span class="contact-card__sub">@{site.links.x.split('/').pop()}</span></span>
+          </a>
+        </div>
         <div class="about__text">
           <h1 class="about__name"><span>{a.name}</span></h1>
           <p class="role">{a.role}</p>
@@ -52,16 +71,6 @@ const outputs = (d: { paper?: string; link?: string }) =>
             <a class="btn btn--default" href="#projects">See projects</a>
             {a.cv && <a class="btn" href={a.cv} target="_blank" rel="noopener">CV (PDF)</a>}
             <a class="btn" href="#writing">Read my writing</a>
-          </div>
-          <div class="contact" id="contact">
-            <a class="icon-link" href={site.links.github}><PixelIcon name="github" /><span>GitHub</span></a>
-            <a class="icon-link" href={site.links.linkedin}><PixelIcon name="linkedin" /><span>LinkedIn</span></a>
-            <a class="icon-link" href={site.links.x}><PixelIcon name="x" /><span>X</span></a>
-            <a class="icon-link" href={`mailto:${site.links.email}`} title={site.links.email} data-email aria-controls="email-card" aria-expanded="false"><PixelIcon name="email" /><span>Email</span></a>
-          </div>
-          <div class="email-card" id="email-card" hidden>
-            <span class="email-card__address">{site.links.email}</span>
-            <span class="email-card__status" aria-live="polite"></span>
           </div>
         </div>
       </div>
@@ -116,27 +125,22 @@ const outputs = (d: { paper?: string; link?: string }) =>
 </Base>
 
 <script>
-  // Clicking Email shows the address in a small card under the icons and copies it.
-  const trigger = document.querySelector<HTMLAnchorElement>('[data-email]');
-  const card = document.getElementById('email-card');
-  const address = card?.querySelector<HTMLElement>('.email-card__address');
-  const status = card?.querySelector<HTMLElement>('.email-card__status');
-  trigger?.addEventListener('click', (e) => {
+  // Clicking the email row copies the address; the line under it says whether it worked.
+  const row = document.querySelector<HTMLAnchorElement>('[data-email]');
+  const address = row?.querySelector<HTMLElement>('.contact-card__main');
+  const status = row?.querySelector<HTMLElement>('[data-email-status]');
+  row?.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!card || !address || !status) return;
-    const open = card.hidden;
-    card.hidden = !open;
-    trigger.setAttribute('aria-expanded', String(open));
-    if (!open) return;
+    if (!address || !status) return;
     // Select the address so it can be copied by hand if the clipboard is blocked.
     const range = document.createRange();
     range.selectNodeContents(address);
     const sel = window.getSelection();
     sel?.removeAllRanges();
     sel?.addRange(range);
-    status.textContent = '';
     navigator.clipboard?.writeText(address.textContent ?? '')
-      .then(() => { status.textContent = 'Copied to clipboard'; })
-      .catch(() => { status.textContent = 'Selected, press Ctrl+C to copy'; });
+      .then(() => { status.textContent = 'copied ✓'; })
+      .catch(() => { status.textContent = 'selected, press Ctrl+C'; });
+    setTimeout(() => { status.textContent = 'click to copy'; }, 2400);
   });
 </script>

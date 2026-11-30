@@ -62,6 +62,27 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.
           a.rel = 'noopener noreferrer';
         }
       });
+
+      // Jumps within the same page (contents rail, "See projects", "Contact"...) scroll there
+      // without adding a history entry, so the browser's Back button leaves the page in one step.
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+        if (!a || a.target === '_blank') return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+        const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView();
+        history.replaceState(history.state, '', url.hash);
+        // Move keyboard focus along, and replay the short highlight that marks where you landed
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        target.classList.remove('is-landed');
+        void target.offsetWidth;
+        target.classList.add('is-landed');
+      });
     </script>
   </body>
 </html>
