@@ -20,9 +20,7 @@ const railItems = post.data.comments ? [...toc, { slug: 'comments', text: 'Comme
 const minutes = readingTime(post.body);
 ---
 <Base title={post.data.title} description={post.data.description}>
-  <div class:list={['post-layout', { 'post-layout--toc': toc.length > 0 }]}>
-    {toc.length > 0 && <Contents items={railItems} title={post.data.title} back={{ href: '/blog/', label: '‹ All writing' }} />}
-
+  <div class:list={['post-layout', { 'post-layout--toc post-layout--toc-right': toc.length > 0 }]}>
     <div class="post-layout__main">
       <Window title={`${post.id}.md`} active>
         <article class="article">
@@ -39,5 +37,6 @@ const minutes = readingTime(post.body);
       {post.data.comments && <Comments />}
       {toc.length === 0 && <a class="btn" href="/blog/" style="align-self: flex-start">‹ All writing</a>}
     </div>
+    {toc.length > 0 && <Contents items={railItems} side="right" title={post.data.title} back={{ href: '/blog/', label: '‹ All writing' }} />}
   </div>
 </Base>

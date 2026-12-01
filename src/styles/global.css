@@ -328,7 +328,12 @@ a.tag:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 .fig__frame { background: var(--well); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 14px; }
 .fig figcaption { margin-top: 12px; font-family: var(--f-mono); font-size: 13px; line-height: 1.5; color: var(--muted); }
 .project-figure { margin: 0 0 32px; }
-.fig__frame img { max-height: none; width: 100%; }
+.fig__frame img { max-height: none; width: 100%; height: auto; }
+/* A tall photo: keep it narrower than the text column */
+.fig--narrow { max-width: 440px; margin-left: auto; margin-right: auto; }
+/* Two images side by side (stacked on phones) */
+.fig--pair .fig__frame { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+@media (max-width: 560px) { .fig--pair .fig__frame { grid-template-columns: 1fr; } }
 
 /* Step-by-step quote trail inside write-ups (see kept-from-memory.md) */
 .trail { margin: 40px 0; }

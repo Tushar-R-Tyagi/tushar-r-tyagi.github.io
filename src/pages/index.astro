@@ -70,7 +70,7 @@ const outputs = (d: { paper?: string; link?: string }) =>
           <div class="buttons">
             <a class="btn btn--default" href="#projects">See projects</a>
             {a.cv && <a class="btn" href={a.cv} target="_blank" rel="noopener">CV (PDF)</a>}
-            <a class="btn" href="#writing">Read my writing</a>
+            {posts.length > 0 && <a class="btn" href="#writing">Read my writing</a>}
           </div>
         </div>
       </div>
@@ -96,6 +96,7 @@ const outputs = (d: { paper?: string; link?: string }) =>
       ))}
     </Window>
 
+    {posts.length > 0 && (
     <Window title="Writing" id="writing">
       <div slot="info" class="window__info">
         <span>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span>
@@ -110,6 +111,7 @@ const outputs = (d: { paper?: string; link?: string }) =>
       ))}
       {posts.length > 5 && <a class="more" href="/blog/">All {posts.length} posts ›</a>}
     </Window>
+    )}
   </main>
 
   <aside class="desk__side">

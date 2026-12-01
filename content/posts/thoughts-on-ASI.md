@@ -2,6 +2,7 @@
 title: What I think about the future of ASI
 date: 2026-08-02
 tags: []
+draft: true
 ---
 
 Note: These are my current opinions which I will keep revisiting and updating according to evidenve and my own understanding
