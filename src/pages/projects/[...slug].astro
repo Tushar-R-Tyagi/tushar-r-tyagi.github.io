@@ -38,10 +38,12 @@ const showToc = sections.length > 0;
               {d.facts.length > 0 && (
                 <dl>{d.facts.map((f) => <><dt>{f.label}</dt><dd>{f.value}</dd></>)}</dl>
               )}
-              <div class="buttons">
-                {d.paper && <a class="btn btn--default" href={d.paper}>Paper ›</a>}
-                {d.link && <a class="btn" href={d.link}>Code ›</a>}
-              </div>
+              {(d.paper || d.link) && (
+                <div class="buttons">
+                  {d.paper && <a class="btn btn--default" href={d.paper}>Paper ›</a>}
+                  {d.link && <a class="btn" href={d.link}>Code ›</a>}
+                </div>
+              )}
             </div>
           )}
           {d.figure && (

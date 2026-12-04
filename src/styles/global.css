@@ -363,6 +363,7 @@ a.tag:hover { color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
   font-family: var(--f-mono); font-size: 14px; line-height: 1.5;
 }
 .facts dl { margin: 0 0 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; }
+.facts dl:last-child { margin-bottom: 0; }
 .facts dt { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
 .facts dd { margin: 0; }
 .project-end { margin-top: 36px; }
